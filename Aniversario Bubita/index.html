@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubita ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(to bottom,#fff,#fff6f8);
+color:#444;
+overflow-x:hidden;
+text-align:center;
+}
+
+#inicio,#transicion{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+#transicion{
+display:none;
+flex-direction:column;
+background:white;
+}
+
+.inicio-contenedor{
+max-width:600px;
+}
+
+.imagen-portada{
+width:180px;
+border-radius:25px;
+margin-bottom:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+animation:flotar 4s ease-in-out infinite;
+}
+
+@keyframes flotar{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+.nombre{
+font-size:55px;
+letter-spacing:8px;
+color:#d48fa1;
+margin-bottom:20px;
+}
+
+.frase{
+font-size:20px;
+line-height:1.8;
+color:#666;
+margin-bottom:35px;
+}
+
+.boton{
+background:#d48fa1;
+color:white;
+border:none;
+padding:18px 40px;
+font-size:18px;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+}
+
+.boton:hover{
+transform:scale(1.05);
+}
+
+#contenido{
+display:none;
+max-width:900px;
+margin:auto;
+padding:40px 20px;
+}
+
+.foto-principal{
+width:100%;
+max-width:350px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+margin-bottom:25px;
+}
+
+.titulo{
+font-size:40px;
+color:#d48fa1;
+}
+
+.fecha{
+margin-bottom:30px;
+color:#888;
+}
+
+.tarjeta{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+line-height:1.9;
+margin-bottom:40px;
+}
+
+.galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.galeria img{
+width:100%;
+border-radius:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+
+.final{
+margin-top:60px;
+margin-bottom:50px;
+}
+
+.corazon{
+position:fixed;
+color:#f5c6d0;
+font-size:20px;
+animation:subir 12s linear infinite;
+z-index:-1;
+}
+
+@keyframes subir{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-100px);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="inicio">
+
+<div class="inicio-contenedor">
+
+<img src="fotos/foto5.png" class="imagen-portada">
+
+<h1 class="nombre">BUBITA</h1>
+
+<p class="frase">
+Si estás viendo esto,<br>
+es porque quería recordarte<br>
+lo especial que eres para mí ❤️
+</p>
+
+<button class="boton" onclick="abrirSorpresa()">
+Abrir mi sorpresa ✨
+</button>
+
+</div>
+
+</div>
+
+<div id="transicion">
+
+<h1 style="font-size:60px;">❤️</h1>
+
+<h2 style="margin:20px 0;">
+Nuestro primer año juntos
+</h2>
+
+<p>
+20 de junio de 2025
+</p>
+
+</div>
+
+<div id="contenido">
+
+<img src="fotos/foto1.jpeg" class="foto-principal">
+
+<h1 class="titulo">Bubita ❤️</h1>
+
+<p class="fecha">
+20 de junio de 2025
+</p>
+
+<div class="tarjeta">
+
+<p>
+
+Mi amor,
+
+Gracias por este hermoso año juntos.
+
+Cada momento contigo se ha convertido en uno de mis recuerdos favoritos.
+
+Gracias por cada sonrisa, cada abrazo, cada conversación y cada instante compartido.
+
+Este primer año ha sido una de las etapas más bonitas de mi vida y espero seguir construyendo muchos más recuerdos a tu lado.
+
+Te amo muchísimo ❤️
+
+</p>
+
+</div>
+
+<h2>Nuestros recuerdos 📸</h2>
+
+<div class="galeria">
+
+<img src="fotos/foto2.jpeg">
+<img src="fotos/foto3.jpeg">
+<img src="fotos/foto4.jpeg">
+
+</div>
+
+
+<div class="final">
+
+<h2>
+❤️ Gracias por este primer año ❤️
+</h2>
+
+<br>
+
+<p>
+Siempre serás una de las personas más importantes de mi vida.
+</p>
+
+<br><br>
+
+<h3>
+Con amor,<br><br>
+Jerico ❤️
+</h3>
+
+</div>
+
+</div>
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function abrirSorpresa(){
+
+document.getElementById("inicio").style.display="none";
+
+document.getElementById("transicion").style.display="flex";
+
+setTimeout(function(){
+
+document.getElementById("transicion").style.display="none";
+
+document.getElementById("contenido").style.display="block";
+
+document.getElementById("musica").play();
+
+},2000);
+
+}
+
+
+
+for(let i=0;i<25;i++){
+
+let corazon=document.createElement("div");
+
+corazon.className="corazon";
+
+corazon.innerHTML="❤";
+
+corazon.style.left=Math.random()*100+"%";
+
+corazon.style.animationDuration=
+(8+Math.random()*8)+"s";
+
+document.body.appendChild(corazon);
+
+}
+
+</script>
+
+</body>
+</html>
